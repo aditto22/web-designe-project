@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByteBuilds - Tech E-Commerce Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="intro-screen">
+        <div class="deco-ring ring-1"></div>
+        <div class="deco-ring ring-2"></div>
+        <div class="intro-container">
+            <div class="intro-logo">ByteBuilds</div>
+            <p class="intro-subtitle">Premium Custom PC Components Optimized for High-Tier Performance Architecture.</p>
+            
+            <div class="rocket-box">
+                <div class="rocket-body"></div>
+                <div class="rocket-flame"></div>
+            </div>
+            
+            <button class="btn-start" onclick="enterWebsite()">Start Journey</button>
+        </div>
+    </div>
+
+    <div id="main-app-content">
+        
+        <nav class="navbar">
+            <div class="logo" onclick="navigateTo('home-view')">ByteBuilds</div>
+            
+            <ul class="nav-links">
+                <li><a id="link-home" class="active" onclick="navigateTo('home-view')">Home</a></li>
+                <li><a id="link-guides" onclick="navigateTo('guides-view')">Guides</a></li>
+                <li><a id="link-about" onclick="navigateTo('about-view')">About Us</a></li>
+                <li><a id="link-contact" onclick="navigateTo('contact-view')">Contact</a></li>
+            </ul>
+
+          <div class="search-container">
+            <input type="text" id="searchInput" class="search-bar" placeholder="Search components..." oninput="executeSearch()" onfocus="executeSearch()">
+            <div class="search-suggestions" id="search-suggestions-box">
+            </div>
+        </div>
+
+            <ul class="nav-links">
+<li><a id="link-dash" onclick="handleAccountAccess()">👤 Account</a></li>
+                <li><a id="link-cart" onclick="navigateTo('cart-view')">🛒 Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+
+        <div class="app-container">
+            <div id="login-view" class="page-view">
+    <h2 style="text-align: center; margin-bottom: 1.5rem;">System Authentication Gateway</h2>
+    <div class="checkout-container" style="display: flex; justify-content: center;">
+        <div class="form-card" style="width: 100%; max-width: 450px;">
+            <div style="text-align: center; font-size: 3rem; margin-bottom: 1rem;">🔒</div>
+            <div class="form-group">
+                <label>Student Email / Identity Matrix</label>
+                <input type="email" id="login-email" placeholder="student@uthm.edu.my">
+            </div>
+            <div class="form-group">
+                <label>Encryption Passkey</label>
+                <input type="password" id="login-password" placeholder="••••••••">
+            </div>
+            <button class="btn-primary" style="margin-top: 1.5rem; width: 100%;" onclick="authenticateUser()">Initialize Access</button>
+        </div>
+    </div>
+</div>
+</div>
+
+            <div id="home-view" class="page-view active-view">
+                <header class="hero-banner">
+                    <h1>Engineered for <span>Developers & Builders</span></h1>
+                    <p>Clean system pathways. Procure localized computing architectures curated carefully for academic builds and compilation loops.</p>
+                </header>
+
+                <div class="shop-layout">
+                    <aside class="sidebar-filters">
+    <div class="filter-group">
+        <div class="filter-title">Component Type</div>
+        <div class="filter-options" id="filter-category">
+            <label><input type="checkbox" value="Processors" onchange="filterProducts()"> Processors (CPUs)</label>
+            <label><input type="checkbox" value="Graphics Cards" onchange="filterProducts()"> Graphics Cards (GPUs)</label>
+            <label><input type="checkbox" value="Keyboards" onchange="filterProducts()"> Keyboards</label>
+            <label><input type="checkbox" value="Cooling" onchange="filterProducts()"> AIO Liquid Cooling</label>
+            <label><input type="checkbox" value="RAM" onchange="filterProducts()"> Memory (RAM)</label>
+            <label><input type="checkbox" value="Power Supplies" onchange="filterProducts()"> Power Supplies (PSU)</label>
+            <label><input type="checkbox" value="Mouse" onchange="filterProducts()"> Gaming Mice</label>
+        </div>
+    </div>
+    
+    <div class="filter-group">
+        <div class="filter-title">Brand Identity</div>
+        <div class="filter-options" id="filter-brand">
+            <label><input type="checkbox" value="AMD" onchange="filterProducts()"> AMD</label>
+            <label><input type="checkbox" value="Intel" onchange="filterProducts()"> Intel</label>
+            <label><input type="checkbox" value="NVIDIA" onchange="filterProducts()"> NVIDIA</label>
+            <label><input type="checkbox" value="ASUS" onchange="filterProducts()"> ASUS / ROG</label>
+            <label><input type="checkbox" value="Corsair" onchange="filterProducts()"> Corsair</label>
+            <label><input type="checkbox" value="Logitech" onchange="filterProducts()"> Logitech</label>
+            <label><input type="checkbox" value="Razer" onchange="filterProducts()"> Razer</label>
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <div class="filter-title">Maximum Price</div>
+        <div class="filter-options">
+            <input type="range" id="filter-price" min="500" max="10000" step="100" value="10000" oninput="updatePriceLabel(); filterProducts()" style="width:100%; accent-color: var(--primary); cursor: pointer;">
+            <div style="font-size: 0.85rem; color: var(--primary); margin-top: 0.5rem; font-weight: bold;" id="price-label">Up to: RM 10,000</div>
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <div class="filter-title">System Compatibility</div>
+        <div class="filter-options" id="filter-compatibility">
+            <label><input type="checkbox" value="AM5" onchange="filterProducts()"> Socket AM5</label>
+            <label><input type="checkbox" value="LGA1700" onchange="filterProducts()"> Socket LGA1700</label>
+            <label><input type="checkbox" value="PCIe" onchange="filterProducts()"> PCIe Interface</label>
+            <label><input type="checkbox" value="DDR5" onchange="filterProducts()"> DDR5 RAM</label>
+            <label><input type="checkbox" value="ATX" onchange="filterProducts()"> ATX Form Factor</label>
+            <label><input type="checkbox" value="Wireless" onchange="filterProducts()"> Wireless / Bluetooth</label>
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <div class="filter-title">Customer Ratings</div>
+        <div class="filter-options">
+            <select id="filter-rating" onchange="filterProducts()" style="width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: white; padding: 0.6rem; border-radius: 6px; outline: none; cursor: pointer;">
+                <option value="0">All Ratings</option>
+                <option value="4">⭐⭐⭐⭐ & Up</option>
+                <option value="5">⭐⭐⭐⭐⭐ Only</option>
+            </select>
+        </div>
+    </div>
+</aside>
+
+                    <section class="product-grid" id="catalog-grid">
+                        </section>
+                </div>
+            </div>
+
+            <div id="pdp-view" class="page-view">
+                <button class="btn-secondary" style="margin-bottom: 1.5rem;" onclick="navigateTo('home-view')">← Back to Catalog</button>
+                <div class="pdp-container" id="pdp-content">
+                    </div>
+            </div>
+
+            <div id="cart-view" class="page-view">
+                <h2 style="margin-bottom: 1.5rem;">Your Shopping Cart</h2>
+                <div class="cart-container">
+                    <div class="cart-items-list" id="cart-items-wrapper">
+                        </div>
+                    <div class="cart-summary-box">
+                        <h3 style="margin-bottom: 1rem;">Order Summary</h3>
+                        <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                            <span class="text-muted">Subtotal</span>
+                            <span id="summary-subtotal">RM 0.00</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; margin-bottom:1.5rem;">
+                            <span class="text-muted">Delivery Matrix</span>
+                            <span style="color:var(--primary)">FREE CAMPUS LOOPS</span>
+                        </div>
+                        <button class="btn-primary" style="width:100%" onclick="navigateTo('checkout-view')">Proceed to Checkout</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="checkout-view" class="page-view">
+                <h2 style="margin-bottom: 1.5rem;">Secure Checkout Terminal</h2>
+                <div class="checkout-container">
+                    <div class="form-card">
+                        <h3>1. Shipping Infrastructure Details</h3>
+                        <div class="form-row">
+                            <div class="form-group"><label>First Name</label><input type="text" value="Muhammad Faris"></div>
+                            <div class="form-group"><label>Last Name</label><input type="text" value="Hakimi"></div>
+                        </div>
+                        <div class="form-group"><label>Campus Delivery Address</label><input type="text" placeholder="UTHM Residential Kolej, Parit Raja, Johor"></div>
+                        
+                        <h3 style="margin-top:1rem;">2. Encryption Payment Selection</h3>
+                        <div class="form-group">
+                            <label>Card Selection Gateway</label>
+                            <select>
+                                <option>FPX Online Banking System</option>
+                                <option>Visa / Mastercard Credit Network</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary" style="margin-top:1rem;" onclick="processOrderConfirmation()">Place Secure Order Matrix</button>
+                    </div>
+                    <div class="form-card" style="height:fit-content;">
+                        <h3>Item Review</h3>
+                        <div id="checkout-summary-items"></div>
+                    </div>
+                </div>
+            </div>
+
+<div id="guides-view" class="page-view">
+    <div style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 3rem; max-width: 1100px; margin: 0 auto; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+        
+        <!-- Glow effect -->
+        <div style="position: absolute; top: -50px; left: -50px; width: 250px; height: 250px; background: var(--primary); filter: blur(120px); opacity: 0.08;"></div>
+
+        <div style="position: relative; z-index: 1;">
+            <h2 style="margin-bottom: 0.5rem; font-size: 2rem;">📚 Educational Hub & Tech Guides</h2>
+            <p class="text-muted" style="margin-bottom: 2.5rem;">
+                Learn PC building, optimization, and performance tuning.
+            </p>
+
+            <div class="guides-grid">
+
+                <!-- GUIDE 1 -->
+                <div class="form-card" style="transition:0.3s;">
+                    
+                    <div style="border-radius:12px; overflow:hidden; margin-bottom: 1rem; position:relative; aspect-ratio:16/9; background:#000;">
+                        <iframe 
+                            src="https://www.youtube.com/embed/uYmj64R0dC4?modestbranding=1&rel=0&autoplay=0"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen
+                            style="position:absolute; top:0; left:0; width:100%; height:100%;">
+                        </iframe>
+                    </div>
+
+                    <h3 style="margin-bottom: 0.5rem;">🔥 Full PC Build Guide (AM5)</h3>
+                    <p class="text-muted" style="margin-bottom: 1rem;">
+                        Step-by-step tutorial to build a high-performance Ryzen system.
+                    </p>
+
+                    <button class="btn-secondary" onclick="readGuide(1)">Read Full Guide</button>
+                </div>
+
+                <!-- GUIDE 2 -->
+                <div class="form-card" style="transition:0.3s;">
+                    
+                    <div style="border-radius:12px; overflow:hidden; margin-bottom: 1rem; position:relative; aspect-ratio:16/9; background:#000;">
+                        <iframe 
+                            src="https://www.youtube.com/embed/9mXXHyO4uDE?modestbranding=1&rel=0"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen
+                            style="position:absolute; top:0; left:0; width:100%; height:100%;">
+                        </iframe>
+                    </div>
+
+                    <h3 style="margin-bottom: 0.5rem;">⚡ Bottleneck Explained</h3>
+                    <p class="text-muted" style="margin-bottom: 1rem;">
+                        Understand CPU vs GPU bottlenecks and optimize performance.
+                    </p>
+
+                    <button class="btn-secondary" onclick="readGuide(2)">Read Full Guide</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+            <div id="dashboard-view" class="page-view">
+    <div style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 3rem; max-width: 1000px; margin: 0 auto; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+        
+        <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: var(--primary); filter: blur(100px); opacity: 0.15; pointer-events: none;"></div>
+
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem; position: relative; z-index: 1;">
+            <div>
+                <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">User Account Dashboard</h2>
+                <p class="text-muted">Overview of framework user parameters and active operational history traces.</p>
+            </div>
+            
+            <div style="display: flex; gap: 1.5rem; align-items: center;">
+                <div class="tech-matrix" style="margin: 0;">
+                    <div class="node"></div>
+                    <div class="node"></div>
+                    <div class="node"></div>
+                </div>
+                <button class="btn-secondary" style="color: var(--accent); border-color: rgba(255,42,116,0.3);" onclick="logoutUser()">Terminate Session</button>
+            </div>
+        </div>
+
+        <div class="dashboard-grid" style="position: relative; z-index: 1;">
+            
+            <div>
+                <div class="info-box" style="background: rgba(0,0,0,0.2);">
+                    <h4 style="color:var(--primary); border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; margin-bottom: 1rem;">Identity Metric Data</h4>
+                    <p style="font-weight:600; font-size: 1.1rem;">Muhammad Faris Hakimi</p>
+                    <p class="text-muted" style="font-size:0.9rem; margin-top: 0.3rem;">Matric: CI250125</p>
+                    <p class="text-muted" style="font-size:0.9rem;">Class Section: 2</p>
+                    
+                    <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px dashed var(--border-color);">
+                        <p class="text-muted" style="font-size:0.85rem;">System Status: <span style="color: var(--success); font-weight: bold;">● Active Enrollment</span></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <h3 style="margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">Historical Order Logs</h3>
+                
+                <div id="order-history-wrapper">
+                    <div class="info-box" style="background: rgba(0,0,0,0.2); text-align: center; padding: 2.5rem 1rem;">
+                        <span style="font-size: 2.5rem; opacity: 0.3;">🧾</span>
+                        <p class="text-muted" style="margin-top: 1rem;">No processing invoice data structures registered yet.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+        <div id="guide-article-view" class="page-view">
+                <button class="btn-secondary" style="margin-bottom: 1.5rem;" onclick="navigateTo('guides-view')">← Back to Hub</button>
+                <div style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 4rem 3rem; max-width: 1000px; margin: 0 auto; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(90deg, var(--primary), #a855f7);"></div>
+                    <div id="article-content-wrapper" style="position: relative; z-index: 1;">
+                        </div>
+                </div>
+            </div>
+
+            <div id="order-details-view" class="page-view">
+                <button class="btn-secondary" style="margin-bottom: 1.5rem;" onclick="navigateTo('dashboard-view')">← Back to Dashboard</button>
+                <div style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 3rem; max-width: 800px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                    <h2 style="margin-bottom: 0.5rem; color: var(--primary);">Invoice Detail Matrix</h2>
+                    <p class="text-muted" style="margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">Complete breakdown of captured hardware routing.</p>
+                    <div id="order-details-content">
+                        </div>
+                </div>
+            </div>
+
+            <div id="about-view" class="page-view">
+                <div style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 4rem 2rem; max-width: 1000px; margin: 0 auto; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                    
+                    <div style="position: absolute; bottom: -50px; right: -50px; width: 250px; height: 250px; background: #a855f7; filter: blur(120px); opacity: 0.15; pointer-events: none;"></div>
+                    
+                    <div style="text-align: center; position: relative; z-index: 1;">
+                        <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem; background: linear-gradient(45deg, var(--primary), #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Our Site's Identity Matrix</h2>
+                        
+                        <p style="font-size: 1.1rem; color: var(--text-muted); max-width: 750px; margin: 0 auto; line-height: 1.8;">
+                            ByteBuilds provisions clean tech hardware layouts explicitly targeted to university circles and programming groups, minimizing standard cluttered web vectors entirely. Our architecture is engineered to provide a seamless, high-performance pipeline from component selection to final deployment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+          <div id="contact-view" class="page-view">
+                <div style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 3rem; max-width: 1000px; margin: 0 auto; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                    
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px; height: 400px; background: var(--primary); filter: blur(150px); opacity: 0.08; pointer-events: none;"></div>
+                    
+                    <div style="position: relative; z-index: 1;">
+                        <h2 style="text-align: center; font-size: 2rem; margin-bottom: 0.5rem;">Contact Customer Support Matrix</h2>
+                        <p class="text-muted" style="text-align: center; margin-bottom: 2rem;">Deploy a communication packet to our localized service nodes.</p>
+                        
+                        <div class="robot-container" style="transform: scale(0.9); margin-bottom: 2rem;">
+                            <div class="robot-head">
+                                <div class="robot-eye"></div>
+                                <div class="robot-eye"></div>
+                            </div>
+                        </div>
+
+                        <div class="checkout-container">
+                            <div class="form-card">
+                                <div class="form-group">
+                                    <label>Your Email Identity Network</label>
+                                    <input type="email" placeholder="student@uthm.edu.my">
+                                </div>
+                                <div class="form-group">
+                                    <label>Inquiry Message Matrix</label>
+                                    <textarea style="background:rgba(255,255,255,0.05); border:1px solid var(--border-color); border-radius:6px; color:white; padding:0.75rem; min-height:120px; font-family:inherit; resize: vertical;"></textarea>
+                                </div>
+                                <button class="btn-primary" style="margin-top:0.5rem; width:100%;" onclick="triggerToast('Support Ticket Transmitted successfully!')">Transmit Support Data</button>
+                            </div>
+                            
+                            <div style="display: flex; flex-direction: column; justify-content: center;">
+                                <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Frequently Asked Queries</h3>
+                                <div class="info-box">
+                                    <h5 style="font-size:1rem; margin-bottom:0.4rem;">Are localized campus loops covered?</h5>
+                                    <p class="text-muted" style="font-size:0.85rem;">Yes, delivery frameworks to UTHM student points are executed without overhead fees.</p>
+                                </div>
+                                <div class="info-box" style="margin-top: 1rem;">
+                                    <h5 style="font-size:1rem; margin-bottom:0.4rem;">What is the warranty baseline?</h5>
+                                    <p class="text-muted" style="font-size:0.85rem;">All hardware vectors include manufacturer warranty baselines, ranging from 1 to 10 years depending on the core matrix.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        <div id="toastNotification" class="toast">Confirmed</div>
+
+        <footer>
+            <p>&copy; 2026 ByteBuilds E-Commerce Project — Designed for Course BIW20303 (Reka Bentuk Web).</p>
+        </footer>
+    </div>
+
+    <script>
+        // HARDWARE LOGISTICS IN-MEMORY STORAGE ARRAY (9 High-Performance Elements)
+   const productsData = {
+        cpu1: { id: 'cpu1', image: 'https://c1.neweggimages.com/ProductImageCompressAll1280/19-113-793-03.png', tag: 'Top Choice', title: 'AMD Ryzen 7 7800X3D', description: 'Socket AM5 | 8 Cores / 16 Threads | 96MB L3 Cache Architecture', price: 1849, category: 'Processors', socket: 'AM5', warranty: '3 Years Local Manufacturer', rating: 5 },
+        cpu2: { id: 'cpu2', image: 'https://www.wepc.com/wp-content/uploads/2023/10/Core-i9-14900K.jpg', tag: 'Multi-Thread', title: 'Intel Core i9-14900K', description: 'LGA1700 | 24 Cores / 32 Threads | Up to 6.0 GHz Turbo Matrix', price: 2699, category: 'Processors', socket: 'LGA1700', warranty: '3 Years Intel Local', rating: 5 },
+        cpu3: { id: 'cpu3', image: 'https://www.phco.my/images/thumbs/products/5032037278508/0_600.jpg', tag: 'Value Performance', title: 'Intel Core i7-14700K', description: 'LGA1700 | 20 Cores / 28 Threads | Integrated Intel UHD Graphics 770', price: 1899, category: 'Processors', socket: 'LGA1700', warranty: '3 Years Intel Local', rating: 4 },
+        cpu4: { id: 'cpu4', image: 'https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-5-7600x.jpg', tag: 'Budget King', title: 'AMD Ryzen 5 7600X', description: 'Socket AM5 | 6 Cores / 12 Threads | High-efficiency 5nm Desktop Architecture', price: 1049, category: 'Processors', socket: 'AM5', warranty: '3 Years Local Manufacturer', rating: 4 },
+        gpu1: { id: 'gpu1', image: 'https://assets.nvidia.partners/images/png/vcg4070s12dfxpb1-o.png', tag: 'Deep Learning', title: 'NVIDIA RTX 4070 Super', description: '12GB GDDR6X | Ada Lovelace Threading Engine | Ray Tracing', price: 3150, category: 'Graphics Cards', socket: 'PCIe 5.0 Link', warranty: '3 Years Extended', rating: 5 },
+        gpu2: { id: 'gpu2', image: 'https://tse1.mm.bing.net/th/id/OIP.CG7eCbw6I1ePaUs64qEWPwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3', tag: 'Extreme Tier', title: 'ASUS ROG Strix RTX 4090', description: '24GB GDDR6X | Ultimate Overclocked Edition Design Mesh', price: 9450, category: 'Graphics Cards', socket: 'PCIe 5.0 Standard', warranty: '3 Years ROG Matrix', rating: 5 },
+        gpu3: { id: 'gpu3', image: 'https://tse1.mm.bing.net/th/id/OIP.WEjGqzGs3zX9uXQAfefPEwHaF7?rs=1&pid=ImgDetMain&o=7&rm=3', tag: '1080p Ultra', title: 'MSI Gaming X Slim RTX 4060 Ti 16GB', description: '16GB GDDR6 | Sleek Compact Thermal Architecture | DLSS 3 Frame Gen', price: 2249, category: 'Graphics Cards', socket: 'PCIe 4.0 Slot', warranty: '3 Years MSI Local', rating: 4 },
+        gpu4: { id: 'gpu4', image: 'https://m.media-amazon.com/images/I/71GKfo5qtaL._SL1500_.jpg', tag: 'Pure Rasterization', title: 'GIGABYTE Radeon RX 7800 XT Gaming OC', description: '16GB GDDR6 | RDNA 3 Architecture | Windforce Triple Fan System', price: 2499, category: 'Graphics Cards', socket: 'PCIe 4.0 Slot', warranty: '3 Years Gigabyte Local', rating: 4 },
+        kbd1: { id: 'kbd1', image: 'https://down-my.img.susercontent.com/file/my-11134207-820l6-mi1jww9wpfr40e', tag: 'Ergonomic', title: 'Keychron Q1 Max Keyboard', description: '75% Layout | Hot-Swappable Switches | Premium Shell Build', price: 820, category: 'Keyboards', socket: 'Wireless Link/Type-C', warranty: '1 Year Full Protection', rating: 5 },
+        kbd2: { id: 'kbd2', image: 'https://cdn.mos.cms.futurecdn.net/Yc6Tkr2QY4AnyPDWa9f6NM.jpg',  tag: 'Premium Optical',  title: 'Razer DeathStalker V2 Pro', description: 'Low-Profile Optical Switches | Razer HyperSpeed Wireless | Ultra-Slim Aluminum Casing', price: 1099, category: 'Keyboards', socket: 'HyperSpeed 2.4G / Bluetooth 5.0', warranty: '2 Years Razer Local', rating: 5 },
+        kbd4: { id: 'kbd4', image: 'https://media.steelseriescdn.com/thumbs/filer_public/b4/50/b4501a2e-803c-4f9b-aeed-faafe64d9bd2/apex_pro_tkl_wl_gen_3_black_img_buy_01.png__1920x1080_crop-fit_optimize_subsampling-2.png', tag: 'Fastest Response', title: 'SteelSeries Apex Pro TKL', description: 'OmniPoint 2.0 Adjustable HyperMagnetic Switches | OLED Smart Display Screen', price: 1099, category: 'Keyboards', socket: 'Wired USB-C Detachable', warranty: '1 Year SteelSeries Local', rating: 4 },
+        cool1: { id: 'cool1', image: 'https://www.bhphotovideo.com/images/fb/lian_li_ga2alcd36b_us_galahad_ii_lcd_360_1813586.jpg', tag: 'Liquid AIO', title: 'Lian Li Galahad II LCD', description: '360mm AIO Liquid Loop | Customizable 2.8 Panel Monitoring Display', price: 1150, category: 'Cooling', socket: 'AM5 / LGA1700 Sockets', warranty: '5 Years Premium Warranty', rating: 5 },
+        cool2: { id: 'cool2', image: 'https://nzxt.com/cdn/shop/files/npdT0r_ab9514ee-7805-40ee-8c9a-0711aaa2cbd4.png?v=1744382484&width=800', tag: 'Visual Masterpiece', title: 'NZXT Kraken Elite 360 RGB', description: '360mm Liquid Cooler | High-Angle Custom GIF Screen | F-Series Static Pressure Fans', price: 1320, category: 'Cooling', socket: 'AM5 / LGA1700', warranty: '6 Years NZXT Global', rating: 4 },
+        cool3: { id: 'cool3', image: 'https://wise-tech.com.pk/wp-content/uploads/2023/11/CORSAIR-iCUE-Link-H100i-RGB-Liquid-CPU-Cooler-800x800.png', tag: 'Smart Cable Matrix', title: 'Corsair iCUE Link H150i RGB', description: '360mm High-Performance Radiator | QX120 Fans | Revolutionary Single Cable Chain Ecosystem', price: 1150, category: 'Cooling', socket: 'AM5 / LGA1700', warranty: '5 Years Corsair Local', rating: 5 },
+        ram1: { id: 'ram1', image: 'https://trd111.com/storage/products/February2024/TUjUxUWXClHMp7kMEzzr.png', tag: 'High Speed', title: 'Corsair Vengeance DDR5 32GB', description: '6000MHz CL30 | Intel XMP Core & AMD EXPO Interface Profiles', price: 580, category: 'RAM', socket: 'DIMM DDR5 Slots', warranty: 'Lifetime Limited Index', rating: 5 },
+        ram2: { id: 'ram2', image: 'https://m.media-amazon.com/images/I/61bc6zvEIIL._SL1280_.jpg', tag: 'Overclock Ready', title: 'G.Skill Trident Z5 RGB 32GB', description: '6400MHz CL32 | Matte Black Design Strips with Streamlined Lightbar Array', price: 680, category: 'RAM', socket: 'DIMM DDR5 Slots', warranty: 'Lifetime Limited Warranty', rating: 4 },
+        ram3: { id: 'ram3', image: 'https://90a1c75758623581b3f8-5c119c3de181c9857fcb2784776b17ef.ssl.cf2.rackcdn.com/645311_363713_02_front_zoom.jpg', tag: 'Best RGB Aesthetics', title: 'TeamGroup T-Force Delta RGB 32GB', description: '6000MHz CL38 | 120-degree Ultra Wide Angle Lighting Frame Layout', price: 590, category: 'RAM', socket: 'DIMM DDR5 Slots', warranty: 'Lifetime Limited Warranty', rating: 5 },
+        psu1: { id: 'psu1', image: 'https://talospc.com/wp-content/uploads/2025/02/Seasonic-Vertex-GX-1000-ATX-3.jpg', tag: 'ATX 3.0 Ready', title: 'Seasonic Vertex GX-1000W', description: '80+ Gold Certified | Modular Framework Cable Arrays Native PCIe 5', price: 920, category: 'Power Supplies', socket: 'ATX Form Layout', warranty: '10 Years Seasonic Matrix', rating: 5 },
+        psu2: { id: 'psu2', image: 'https://os-jo.com/image/cache/catalog/products/power-supply/CP-9020253-UK/CP-9020253-UK-1200x1200.jpg', tag: 'Side-Connect Interface', title: 'Corsair RM1000x Shift ATX 3.0', description: '80+ Gold | Modular Side Panels for Effortless Connection Loops', price: 890, category: 'Power Supplies', socket: 'ATX Form Layout', warranty: '10 Years Corsair Local', rating: 4 },
+        psu3: { id: 'psu3', image: 'https://files.pccasegear.com/images/ROG-THOR-1600T3-add6.jpg', tag: 'OLED Power Display', title: 'ASUS ROG Thor 1000W Platinum II', description: '80+ Platinum | Real-time Wattage Dashboard Monitor | Lambda Certified Cooling', price: 1550, category: 'Power Supplies', socket: 'ATX Form Layout', warranty: '10 Years ROG Matrix', rating: 5 },
+        mouse1: { id: 'mouse1', image: 'https://mbpc.gg/cdn/shop/files/logitech-pro-x-superlight-2-gaming-wireless-mouse-pc_2.jpg?v=1735060000', tag: 'Pro Champion First Choice', title: 'Logitech G Pro X Superlight 2', description: 'LIGHTSPEED Wireless Tech | HERO 2 Ultra-Precision Sensor | 60g Featherweight Structural Chassis', price: 699, category: 'Mouse', socket: 'LIGHTSPEED Wireless Sub-Matrix', warranty: '2 Years Logitech Local', rating: 5 },
+        mouse2: { id: 'mouse2', image: 'https://play-e.com/cdn/shop/files/Background_1_-2022-09-12T165625.773-removebg-preview_large.png?v=1698201893', tag: 'Ergonomic Legend', title: 'Razer DeathAdder V3 Pro', description: '63g Ultra-light Form | Focus Pro 30K Optical Sensor | Gen-3 Optical Mouse Switches', price: 679, category: 'Mouse', socket: 'HyperSpeed Wireless Link', warranty: '2 Years Razer Local', rating: 4 }
+    };
+        let cartArray = [];
+        let completedOrders = [];
+
+        function enterWebsite() {
+            const intro = document.getElementById('intro-screen');
+            const mainApp = document.getElementById('main-app-content');
+            intro.classList.add('intro-hidden');
+            setTimeout(() => {
+                mainApp.classList.add('app-visible');
+            }, 300);
+        }
+
+        function navigateTo(viewId) {
+            document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active-view'));
+            document.getElementById(viewId).classList.add('active-view');
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+            
+            if(viewId === 'home-view') document.getElementById('link-home').classList.add('active');
+            if(viewId === 'guides-view') document.getElementById('link-guides').classList.add('active');
+            if(viewId === 'cart-view') document.getElementById('link-cart').classList.add('active');
+            if(viewId === 'dashboard-view' || viewId === 'login-view') document.getElementById('link-dash').classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+
+        function updatePriceLabel() {
+            const val = document.getElementById('filter-price').value;
+            document.getElementById('price-label').innerText = 'Up to: RM ' + parseInt(val).toLocaleString();
+        }
+
+        function filterProducts() {
+            // Read all 5 filter categories
+            const activeCategories = Array.from(document.querySelectorAll('#filter-category input:checked')).map(cb => cb.value);
+            const activeBrands = Array.from(document.querySelectorAll('#filter-brand input:checked')).map(cb => cb.value);
+            const activeCompat = Array.from(document.querySelectorAll('#filter-compatibility input:checked')).map(cb => cb.value);
+            const maxPrice = parseInt(document.getElementById('filter-price').value);
+            const minRating = parseInt(document.getElementById('filter-rating').value);
+
+            renderCatalog({
+                categories: activeCategories,
+                brands: activeBrands,
+                compat: activeCompat,
+                maxPrice: maxPrice,
+                minRating: minRating
+            });
+        }
+
+        function renderCatalog(filters = null) {
+            const grid = document.getElementById('catalog-grid');
+            grid.innerHTML = '';
+            let matchedCount = 0;
+            
+            Object.values(productsData).forEach(p => {
+                if (filters) {
+                    // 1. Component Type
+                    if (filters.categories.length > 0 && !filters.categories.includes(p.category)) return;
+
+                    // 2. Brand (checks if the title includes the brand name)
+                    if (filters.brands.length > 0) {
+                        const matchesBrand = filters.brands.some(b => p.title.toLowerCase().includes(b.toLowerCase()));
+                        if (!matchesBrand) return;
+                    }
+
+                    // 3. Compatibility (checks if the socket matches)
+                    if (filters.compat.length > 0) {
+                        const matchesCompat = filters.compat.some(c => p.socket.toLowerCase().includes(c.toLowerCase()));
+                        if (!matchesCompat) return;
+                    }
+
+                    // 4. Price Max
+                    if (p.price > filters.maxPrice) return;
+
+                    // 5. Star Rating
+                    if (p.rating < filters.minRating) return;
+                }
+
+                matchedCount++;
+                let stars = '⭐'.repeat(p.rating);
+
+                grid.innerHTML += `
+        <article class="product-card">
+            <div>
+                <div class="product-img-holder" onclick="viewProduct('${p.id}')" style="overflow: hidden;">
+                    <img src="${p.image}" alt="${p.title}" style="width: 100%; height: 100%; object-fit: contain; background-color: #ffffff; border-radius: 8px; padding: 0.5rem;">
+                </div>
+                <div style="font-size:0.75rem; color:var(--primary); font-weight:bold; margin-bottom:0.3rem;">
+                    ${p.tag} <span style="margin-left: 0.5rem; letter-spacing: 2px;">${stars}</span>
+                </div>
+                <h3 style="font-size:1.1rem; cursor:pointer;" onclick="viewProduct('${p.id}')">${p.title}</h3>
+                <p class="text-muted" style="font-size:0.85rem; margin-bottom:1rem;">${p.description}</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                <span style="font-weight:700; font-size:1.2rem;">RM ${p.price.toLocaleString()}</span>
+                <button class="btn-primary" style="padding:0.5rem 1rem; font-size:0.85rem;" onclick="addToCart('${p.id}', event)">Add To Cart</button>
+            </div>
+        </article>`;
+            });
+
+            // Fallback message if no products match the crazy filters
+            if (matchedCount === 0) {
+                grid.innerHTML = `<p class="text-muted" style="grid-column: 1/-1; text-align: center; padding: 2rem;">No hardware components match current parameter filters. Please adjust your criteria.</p>`;
+            }
+        }
+
+       function viewProduct(productId) {
+    const product = productsData[productId];
+    const contentWrapper = document.getElementById('pdp-content');
+    
+    contentWrapper.innerHTML = `
+        <div class="pdp-gallery" style="overflow: hidden;">
+            <img src="${product.image}" alt="${product.title}" style="width: 100%; height: 100%; object-fit: contain; background-color: #ffffff; border-radius: 12px; padding: 2rem;">
+        </div>
+        <div class="pdp-details">
+            <span style="color:var(--primary); font-weight:bold; font-size:0.9rem;">${product.tag}</span>
+            <h2>${product.title}</h2>
+            <p style="font-size:1.5rem; font-weight:800; color:white;">RM ${product.price}</p>
+            <p class="text-muted">${product.description} built specifically to guarantee line processing speed integrity under severe academic load parameters.</p>
+            
+            <table class="specs-table">
+                <tr><td>Category Module</td><td>${product.category}</td></tr>
+                <tr><td>Interface/Socket Gateway</td><td>${product.socket}</td></tr>
+                <tr><td>Warranty Operational Term</td><td>${product.warranty}</td></tr>
+            </table>
+            
+            <button class="btn-primary" style="margin-top:1rem;" onclick="addToCart('${product.id}', event)">Add Item to Shopping Cart</button>
+        </div>
+    `;
+    navigateTo('pdp-view');
+}
+
+      function addToCart(productId, event) {
+            // SECURITY GATE: Check if the user is logged in first
+            if (!isUserLoggedIn) {
+                triggerToast('Access Denied: Please initialize an account session to add items to your cart.');
+                setTimeout(() => { navigateTo('login-view'); }, 1500);
+                return; 
+            }
+
+            // Normal cart logic
+            let existingItem = cartArray.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cartArray.push({ id: productId, quantity: 1 });
+            }
+            
+            updateCartUI();
+            
+            // --- FLY-TO-CART ANIMATION LOGIC ---
+            if (event) {
+                const product = productsData[productId];
+                
+                // Get starting coordinates (where the mouse clicked)
+                const startX = event.clientX;
+                const startY = event.clientY;
+                
+                // Get ending coordinates (where the cart button is)
+                const cartBtn = document.getElementById('link-cart');
+                const cartRect = cartBtn.getBoundingClientRect();
+
+                // Create the temporary flying image
+                const flyingImg = document.createElement('img');
+                flyingImg.src = product.image;
+                flyingImg.style.position = 'fixed';
+                flyingImg.style.left = (startX - 25) + 'px'; 
+                flyingImg.style.top = (startY - 25) + 'px';
+                flyingImg.style.width = '50px';
+                flyingImg.style.height = '50px';
+                flyingImg.style.objectFit = 'contain';
+                flyingImg.style.backgroundColor = '#ffffff';
+                flyingImg.style.borderRadius = '50%';
+                flyingImg.style.boxShadow = '0 10px 25px rgba(0, 242, 254, 0.6)';
+                flyingImg.style.zIndex = '9999';
+                flyingImg.style.transition = 'all 0.7s cubic-bezier(0.25, 1, 0.5, 1)';
+                flyingImg.style.pointerEvents = 'none'; // Prevents the image from blocking other clicks
+                
+                document.body.appendChild(flyingImg);
+
+                // Trigger the flight a split-second later
+                setTimeout(() => {
+                    // Move to the center of the cart button and shrink
+                    flyingImg.style.left = (cartRect.left + cartRect.width / 2 - 10) + 'px';
+                    flyingImg.style.top = (cartRect.top + cartRect.height / 2 - 10) + 'px';
+                    flyingImg.style.transform = 'scale(0.1)';
+                    flyingImg.style.opacity = '0';
+                }, 10);
+
+                // Clean up the image and trigger the cart button bounce
+                setTimeout(() => {
+                    flyingImg.remove();
+                    cartBtn.classList.add('cart-bump');
+                    // Remove the bounce class so it can play again next time
+                    setTimeout(() => cartBtn.classList.remove('cart-bump'), 300);
+                }, 700);
+            }
+
+            triggerToast(`Successfully Added ${productsData[productId].title} to Cart!`);
+        }
+
+       function updateCartUI() {
+            // Calculate total individual items (including multiples) for the Nav badge
+            let totalItems = cartArray.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').innerText = totalItems;
+            
+            const container = document.getElementById('cart-items-wrapper');
+            const subtotalText = document.getElementById('summary-subtotal');
+            const checkoutPreview = document.getElementById('checkout-summary-items');
+            
+            if(cartArray.length === 0) {
+                container.innerHTML = `<p class="text-muted">Your active cart data registry is empty.</p>`;
+                subtotalText.innerText = 'RM 0.00';
+                checkoutPreview.innerHTML = '';
+                return;
+            }
+            
+            container.innerHTML = '';
+            let totalSum = 0;
+            
+            // Fixed typo here: changed 'ccartArray' to 'cartArray'
+            cartArray.forEach((cartItem, index) => {
+                const product = productsData[cartItem.id];
+                const itemTotalCost = product.price * cartItem.quantity;
+                totalSum += itemTotalCost;
+                
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <div style="display:flex; align-items:center; gap:1rem;">
+                            <img src="${product.image}" alt="${product.title}" style="width: 60px; height: 60px; object-fit: contain; background-color: #ffffff; border-radius: 6px; padding: 4px;">
+                            <div>
+                                <h4>${product.title} <span style="color:var(--primary); font-size:0.9rem;">(x${cartItem.quantity})</span></h4>
+                                <span class="text-muted" style="font-size:0.8rem;">RM ${product.price} each</span>
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+                            <span style="font-weight:bold;">RM ${itemTotalCost.toLocaleString()}</span>
+                            <button class="btn-secondary" style="color:var(--accent); border-color:rgba(255,42,116,0.2); padding:0.4rem 0.8rem;" onclick="removeFromCart(${index})">Remove</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            subtotalText.innerText = `RM ${totalSum.toLocaleString()}`;
+            
+            // Update Secure Checkout Summary with Quantities
+            checkoutPreview.innerHTML = cartArray.map(cartItem => {
+                const p = productsData[cartItem.id];
+                return `<div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:0.4rem;">
+                            <span>${cartItem.quantity}x ${p.title}</span>
+                            <span>RM ${(p.price * cartItem.quantity).toLocaleString()}</span>
+                        </div>`;
+            }).join('') + `
+            <hr style="border-color:var(--border-color); margin:0.5rem 0;">
+            <div style="display:flex; justify-content:space-between; font-weight:bold;">
+                <span>Total Summary</span>
+                <span style="color:var(--primary)">RM ${totalSum.toLocaleString()}</span>
+            </div>`;
+        }
+
+        function removeFromCart(index) {
+            // Completely removes the item stack from the cart
+            cartArray.splice(index, 1);
+            updateCartUI();
+        }
+
+       function processOrderConfirmation() {
+            if(cartArray.length === 0) {
+                triggerToast('Cannot execute processing pathways across an empty cart array!');
+                return;
+            }
+
+            const uniqueOrderId = 'BB-' + Math.floor(100000 + Math.random() * 900000);
+            let totalItemsPurchased = cartArray.reduce((sum, item) => sum + item.quantity, 0);
+            let orderTotalSum = cartArray.reduce((sum, item) => sum + (productsData[item.id].price * item.quantity), 0);
+            
+            completedOrders.push({
+                id: uniqueOrderId,
+                itemsCount: totalItemsPurchased,
+                totalCost: orderTotalSum,
+                date: new Date().toLocaleDateString(),
+                cartData: [...cartArray] 
+            });
+            
+            const historyWrapper = document.getElementById('order-history-wrapper');
+            historyWrapper.innerHTML = completedOrders.map(o => `
+                <div class="info-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; cursor:pointer; transition:var(--transition);" onclick="viewOrderDetails('${o.id}')" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border-color)'">
+                    <div>
+                        <span style="color:var(--success); font-weight:bold;">🟢 Processing Shipment Router Node</span>
+                        <p style="margin-top:0.25rem; font-size:0.9rem;">Invoice Struct ID: ${o.id}</p>
+                        <p class="text-muted" style="font-size:0.8rem;">Total Hardware Units: ${o.itemsCount}</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="text-muted" style="font-size:0.85rem; display:block; margin-bottom: 0.5rem;">Date Matrix: ${o.date}</span>
+                        <button class="btn-secondary" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">View Details →</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            cartArray = [];
+            updateCartUI();
+            
+            triggerToast('Order Successfully Encrypted & Routed! Returning to Dashboard Hub...');
+            setTimeout(() => navigateTo('dashboard-view'), 1500);
+        }
+
+        // --- PATH 2: GUIDE ARTICLE ENGINE ---
+        function readGuide(guideId) {
+            const wrapper = document.getElementById('article-content-wrapper');
+            if(guideId === 1) {
+                wrapper.innerHTML = `
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">How to Assemble an AM5 Framework Setup</h2>
+                    <p class="text-muted" style="margin-bottom: 2rem;">Written by ByteBuilds Hardware Architecture Team</p>
+
+                    <div style="position:relative; aspect-ratio:16/9; border-radius:12px; overflow:hidden; margin-bottom: 2rem; box-shadow: 0 8px 32px rgba(0,242,254,0.15);">
+                        <iframe
+                            width="100%"
+                            height="100%"
+                            src="https://www.youtube.com/embed/uYmj64R0dC4"
+                            title="AM5 PC Build Tutorial Guide – 7800X3D + RTX 4080 Super"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen
+                            style="position:absolute; top:0; left:0; width:100%; height:100%;">
+                        </iframe>
+                    </div>
+
+                    <p style="margin-bottom: 1.5rem; line-height: 1.8;">The AM5 architecture introduces significant structural shifts from previous LGA paradigms. Thermal spread mapping indicates that applying non-conductive thermal paste via the "X-pattern" yields a 4% cooler baseline under heavy compiling loads.</p>
+                    <h3 style="margin-top: 2rem; margin-bottom: 1rem; color: var(--primary);">Related Hardware Node</h3>
+                    <div class="info-box" style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h4>AMD Ryzen 7 7800X3D</h4>
+                            <p class="text-muted" style="font-size: 0.85rem;">Required Socket AM5 Module</p>
+                        </div>
+                        <button class="btn-primary" onclick="viewProduct('cpu1')">View Hardware Page</button>
+                    </div>
+                `;
+            } else if (guideId === 2) {
+                wrapper.innerHTML = `
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Understanding Component Bottlenecks</h2>
+                    <p class="text-muted" style="margin-bottom: 2rem;">Written by ByteBuilds Performance Optimization Group</p>
+
+                    <div style="position:relative; aspect-ratio:16/9; border-radius:12px; overflow:hidden; margin-bottom: 2rem; box-shadow: 0 8px 32px rgba(0,242,254,0.15);">
+                        <iframe
+                            width="100%"
+                            height="100%"
+                            src="https://www.youtube.com/embed/9mXXHyO4uDE"
+                            title="CPU and GPU Bottleneck Explained"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen
+                            style="position:absolute; top:0; left:0; width:100%; height:100%;">
+                        </iframe>
+                    </div>
+
+                    <p style="margin-bottom: 1.5rem; line-height: 1.8;">When rendering intense 3D environments or compiling massive codebases, the VRAM buffer on graphics cards often bottlenecks CPU throughput. Upgrading to a wider memory bus mitigates stutter.</p>
+                    <h3 style="margin-top: 2rem; margin-bottom: 1rem; color: var(--primary);">Related Hardware Node</h3>
+                    <div class="info-box" style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h4>NVIDIA RTX 4070 Super</h4>
+                            <p class="text-muted" style="font-size: 0.85rem;">12GB Deep Learning Rasterizer</p>
+                        </div>
+                        <button class="btn-primary" onclick="viewProduct('gpu1')">View Hardware Page</button>
+                    </div>
+                `;
+            }
+            navigateTo('guide-article-view');
+        }
+
+        // --- PATH 3: ORDER DETAILS ENGINE ---
+        function viewOrderDetails(orderId) {
+            const order = completedOrders.find(o => o.id === orderId);
+            const wrapper = document.getElementById('order-details-content');
+            
+            const itemHTML = order.cartData.map(item => {
+                const p = productsData[item.id];
+                return `
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px dashed rgba(255,255,255,0.1);">
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <img src="${p.image}" style="width: 50px; height: 50px; object-fit: contain; background: white; border-radius: 6px; padding: 4px;">
+                        <div>
+                            <p style="font-weight: bold;">${p.title}</p>
+                            <p class="text-muted" style="font-size: 0.85rem;">Qty: ${item.quantity}</p>
+                        </div>
+                    </div>
+                    <span style="font-weight: bold;">RM ${(p.price * item.quantity).toLocaleString()}</span>
+                </div>`;
+            }).join('');
+
+            wrapper.innerHTML = `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem;">
+                    <span class="text-muted">Invoice ID:</span>
+                    <span style="font-weight: bold;">${order.id}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 2rem;">
+                    <span class="text-muted">Transaction Date:</span>
+                    <span>${order.date}</span>
+                </div>
+                <h3 style="margin-bottom: 1rem;">Hardware Manifest</h3>
+                ${itemHTML}
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid var(--border-color);">
+                    <span style="font-size: 1.2rem; font-weight: bold;">Total Captured Value</span>
+                    <span style="font-size: 1.5rem; font-weight: 800; color: var(--primary);">RM ${order.totalCost.toLocaleString()}</span>
+                </div>
+            `;
+            navigateTo('order-details-view');
+        }
+
+        function triggerToast(text) {
+            const alertBox = document.getElementById('toastNotification');
+            alertBox.innerText = text;
+            alertBox.style.display = 'block';
+            setTimeout(() => alertBox.style.display = 'none', 3000);
+        }
+        
+        function executeSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const suggestionBox = document.getElementById('search-suggestions-box');
+            
+            // --- NEW: Product Recommendations Engine ---
+            // If the search bar is empty (e.g., user just clicked on it)
+            if (query.trim() === '') {
+                // Pulling specific high-tier items as our default recommendations
+                const recommendedProducts = [productsData['cpu1'], productsData['gpu2'], productsData['mouse1']];
+                
+                suggestionBox.innerHTML = `
+                    <div style="padding: 0.75rem 1rem 0.25rem 1rem; font-size: 0.75rem; color: var(--primary); font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">
+                        🔥 Trending Recommendations
+                    </div>
+                    ${recommendedProducts.map(p => `
+                        <div class="suggestion-item" onmousedown="goToSearchedProduct('${p.id}')" style="display:flex; align-items:center; gap:0.5rem;">
+                            <img src="${p.image}" alt="icon" style="width:24px; height:24px; object-fit:contain; background:white; border-radius:4px; padding:2px;">
+                            <span>${p.title}</span>
+                        </div>
+                    `).join('')}
+                `;
+                return; // Stop here so we don't run the normal search yet
+            }
+            
+            // --- Existing Auto-Suggestion Logic ---
+            const matchingProducts = Object.values(productsData).filter(p => 
+                p.title.toLowerCase().includes(query) || 
+                p.category.toLowerCase().includes(query)
+            );
+            
+            if (matchingProducts.length > 0) {
+                suggestionBox.innerHTML = matchingProducts.map(p => `
+                    <div class="suggestion-item" onmousedown="goToSearchedProduct('${p.id}')" style="display:flex; align-items:center; gap:0.5rem;">
+                        <img src="${p.image}" alt="icon" style="width:24px; height:24px; object-fit:contain; background:white; border-radius:4px; padding:2px;">
+                        <span>${p.title}</span>
+                    </div>
+                `).join('');
+            } else {
+                suggestionBox.innerHTML = `<div class="suggestion-item" style="color:var(--text-muted)">No components found...</div>`;
+            }
+        }
+
+        function goToSearchedProduct(productId) {
+            document.getElementById('searchInput').value = ''; 
+            document.getElementById('search-suggestions-box').innerHTML = ''; 
+            viewProduct(productId); 
+        }
+        
+        let isUserLoggedIn = false;
+
+        function handleAccountAccess() {
+            if (isUserLoggedIn) {
+                navigateTo('dashboard-view');
+            } else {
+                navigateTo('login-view');
+            }
+        }
+
+        function authenticateUser() {
+            const emailInput = document.getElementById('login-email').value;
+            const passInput = document.getElementById('login-password').value;
+
+            if (emailInput.trim() === '' || passInput.trim() === '') {
+                triggerToast('Authentication Failed: Incomplete credentials matrix.');
+                return;
+            }
+
+            isUserLoggedIn = true;
+            document.getElementById('link-dash').innerHTML = '👤 Muhammad Faris';
+            
+            document.getElementById('login-email').value = '';
+            document.getElementById('login-password').value = '';
+            
+            triggerToast('Access Granted! Welcome to the Dashboard.');
+            navigateTo('dashboard-view');
+        }
+
+        function logoutUser() {
+            isUserLoggedIn = false;
+            document.getElementById('link-dash').innerHTML = '👤 Account';
+            triggerToast('Session Terminated Successfully.');
+            navigateTo('home-view');
+        }
+
+        window.onload = () => {
+            renderCatalog();
+            updateCartUI();
+        };
+    </script>
+</body>
+</html>
